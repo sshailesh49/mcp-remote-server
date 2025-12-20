@@ -1,34 +1,34 @@
 # 1️⃣ Install system prerequisites (Ubuntu)
-  sudo apt update
-  sudo apt install -y python3 python3-venv python3-pip curl
+     sudo apt update
+     sudo apt install -y python3 python3-venv python3-pip curl
 
 
 # Check Python version (must be ≥ 3.10):
 
-  python3 --version
+     python3 --version
 
 # 2️⃣ Install uv (recommended)
 
 Note : uv is faster and cleaner than pip + venv.
 
-  curl -LsSf https://astral.sh/uv/install.sh | sh
+      curl -LsSf https://astral.sh/uv/install.sh | sh
 
 
 # Reload shell:
 
-  source ~/.bashrc
+     source ~/.bashrc
 
 # Verify:
 
-  uv --version
+    uv --version
 
 # 3️⃣ Create project directory
 
-  mkdir remote-server
-  cd remote-server
+    mkdir remote-server
+    cd remote-server
 
 #  Initialize project (optional but clean)
-  uv init .    
+    uv init .    
     
   this creates:  pyproject.toml  .python-version (optional)
    
@@ -51,7 +51,7 @@ Note : uv is faster and cleaner than pip + venv.
 
 # Install dependencies (THIS is the uv command)
   
-   uv sync 
+     uv sync 
 
   ,,, What this does
 
@@ -67,31 +67,31 @@ Note : uv is faster and cleaner than pip + venv.
 
 # optional  Create virtual environment using uv
 
-   uv venv
+     uv venv
 
 
 This creates:
 
-.venv/
+  .venv/
 
 
 # Activate it:
 
-source .venv/bin/activate
+    source .venv/bin/activate
 
 #  add packeges in venv
 
-  uv add fastmcp
+      uv add fastmcp
  
 #  Install dependencies from pyproject.toml
 
-  uv pip install -r pyproject.toml
+     uv pip install -r pyproject.toml
    
 ############################################################
 
 # Confirm:
 
- which python
+     which python
 
  
 
@@ -102,11 +102,11 @@ source .venv/bin/activate
 
 # Verify FastMCP installed:
 
-python -c "import fastmcp; print(fastmcp.__version__)"
+    python -c "import fastmcp; print(fastmcp.__version__)"
 
 7️⃣ Create main.py
 
-   vim main.py
+     vim main.py
 
 
 # Paste your corrected & compatible code 
@@ -153,48 +153,49 @@ python -c "import fastmcp; print(fastmcp.__version__)"
 
 # Option A – via activated venv
 
-   uv run python main.py
+      uv run python main.py
 
 # Option B – without activating venv (recommended)
 
-  uv run main.py
+     uv run main.py
 
 #  Verify installation packages  (uv only)
-   uv pip list 
+
+     uv pip list 
 
 ####################################################################################################################################################################################################################################################################
 
 #  Step-by-Step FastMCP Setup (No uv)
 # 1️ Install system prerequisites
-   sudo apt update
-   sudo apt install -y python3 python3-venv python3-pip curl
+     sudo apt update
+     sudo apt install -y python3 python3-venv python3-pip curl
 
 
 # Check Python version (must be ≥ 3.10):
 
-  python3 --version
+     python3 --version
 
 ## 2️ Create project directory
-    mkdir remote-server
-    cd remote-server
+      mkdir remote-server
+      cd remote-server
 
 ## 3️ Create virtual environment
 
-   python3 -m venv .venv
+     python3 -m venv .venv
 
 
 Activate it:
 
-   source .venv/bin/activate
+    source .venv/bin/activate
 
 ## 4 Verify:
 
-which python
+    which python
 
 
 You should see something like:
 
-  /home/ram/remote-server/.venv/bin/python
+   /home/ram/remote-server/.venv/bin/python
 
 ## 4️ Install FastMCP
     pip install --upgrade pip
@@ -203,11 +204,11 @@ You should see something like:
 
 Verify installation:
 
-  python -c "import fastmcp; print(fastmcp.__version__)"
+    python -c "import fastmcp; print(fastmcp.__version__)"
 
 ## 5️ Create main.py
 
-  vim main.py
+    vim main.py
 
 
 # Paste your FastMCP code:
@@ -250,7 +251,7 @@ Save and exit.
 
 ## 6️ Run your MCP server
 
-   python main.py
+    python main.py
 
 
 You should see:
@@ -260,19 +261,21 @@ INFO  Tools registered: add, random_number
 INFO  Resources registered: info://server
 
 ## 7️ Verify dependencies (optional)
-pip list
+
+     pip list
 
 
 Check that fastmcp is installed.
 
-## 8️ Project structure
-remote-server/
+
 
 
 
 To deactivate venv:
 
-deactivate
+     deactivate
+
+     
 ####################################################################################################################################################################################################################################################################
 
 
@@ -302,3 +305,4 @@ deactivate
         }
         }
 ,,,
+
