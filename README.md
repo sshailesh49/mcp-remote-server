@@ -1,4 +1,4 @@
-# 1 Install system prerequisites (Ubuntu)
+# 1️⃣ Install system prerequisites (Ubuntu)
   sudo apt update
   sudo apt install -y python3 python3-venv python3-pip curl
 
@@ -7,7 +7,7 @@
 
   python3 --version
 
-# 2️ Install uv (recommended)
+# 2️⃣ Install uv (recommended)
 
 Note : uv is faster and cleaner than pip + venv.
 
@@ -22,12 +22,12 @@ Note : uv is faster and cleaner than pip + venv.
 
   uv --version
 
-# 3️ Create project directory
+# 3️⃣ Create project directory
 
   mkdir remote-server
   cd remote-server
 
-# 4 Initialize project (optional but clean)
+#  Initialize project (optional but clean)
   uv init .    
     
   this creates:  pyproject.toml  .python-version (optional)
@@ -37,7 +37,7 @@ Note : uv is faster and cleaner than pip + venv.
 
 
 
-#  5  Add depandancy in .toml file 
+#    Add depandancy in .toml file 
 
        ''' [project]
        name = "remote-server"
@@ -49,7 +49,7 @@ Note : uv is faster and cleaner than pip + venv.
        ]
     ...
 
-# 6 Install dependencies (THIS is the uv command)
+# Install dependencies (THIS is the uv command)
   
    uv sync 
 
@@ -89,22 +89,22 @@ source .venv/bin/activate
    
 ############################################################
 
-#  7 Confirm:
+# Confirm:
 
-    which python
+ which python
 
  
 
-    /home/ram/remote-server/.venv/bin/python   # You should see something like:
+/home/ram/remote-server/.venv/bin/python   # You should see something like:
 
 
 
 
-#  8 Verify FastMCP installed:
+# Verify FastMCP installed:
 
 python -c "import fastmcp; print(fastmcp.__version__)"
 
-# 9  Create main.py
+7️⃣ Create main.py
 
    vim main.py
 
@@ -149,7 +149,7 @@ python -c "import fastmcp; print(fastmcp.__version__)"
 
     Save and exit.
 
-##  10 Run server (uv only)
+#  Run server (uv only)
 
 # Option A – via activated venv
 
@@ -160,4 +160,145 @@ python -c "import fastmcp; print(fastmcp.__version__)"
   uv run main.py
 
 #  Verify installation packages  (uv only)
-   uv pip list
+   uv pip list 
+
+####################################################################################################################################################################################################################################################################
+
+#  Step-by-Step FastMCP Setup (No uv)
+# 1️ Install system prerequisites
+   sudo apt update
+   sudo apt install -y python3 python3-venv python3-pip curl
+
+
+# Check Python version (must be ≥ 3.10):
+
+  python3 --version
+
+## 2️ Create project directory
+    mkdir remote-server
+    cd remote-server
+
+## 3️ Create virtual environment
+
+   python3 -m venv .venv
+
+
+Activate it:
+
+   source .venv/bin/activate
+
+## 4 Verify:
+
+which python
+
+
+You should see something like:
+
+  /home/ram/remote-server/.venv/bin/python
+
+## 4️ Install FastMCP
+    pip install --upgrade pip
+    pip install fastmcp>=2.14.1
+
+
+Verify installation:
+
+  python -c "import fastmcp; print(fastmcp.__version__)"
+
+## 5️ Create main.py
+
+  vim main.py
+
+
+# Paste your FastMCP code:
+    ,,,
+        from fastmcp import FastMCP
+        import random
+        import json
+
+        # Create the FastMCP server instance
+        mcp = FastMCP("Simple Calculator Server")
+
+        # Tool: Add three numbers
+        @mcp.tool
+        def add(a: int, b: int, c: int) -> int:
+            return a + b + c
+
+        # Tool: Generate a random number
+        @mcp.tool
+        def random_number(min_val: int = 1, max_val: int = 100) -> int:
+            return random.randint(min_val, max_val)
+
+        # Resource: Server information
+        @mcp.resource("info://server")
+        def server_info() -> str:
+            return json.dumps({
+                "name": "Simple Calculator Server",
+                "version": "1.0.0",
+                "tools": ["add", "random_number"],
+                "author": "Ram"
+            }, indent=2)
+
+        if __name__ == "__main__":
+            # For standard input/output STDIO 
+            # mcp.run()
+            # For HTTP streaming
+            mcp.run(transport="http", host="0.0.0.0", port=8000)
+    ,,,
+
+Save and exit.
+
+## 6️ Run your MCP server
+
+   python main.py
+
+
+You should see:
+
+INFO  FastMCP server running
+INFO  Tools registered: add, random_number
+INFO  Resources registered: info://server
+
+## 7️ Verify dependencies (optional)
+pip list
+
+
+Check that fastmcp is installed.
+
+## 8️ Project structure
+remote-server/
+
+
+
+To deactivate venv:
+
+deactivate
+####################################################################################################################################################################################################################################################################
+
+
+## USE CURSOR  for testing  and Deploy  https://fastmcp.cloud/
+  
+        ,,, {
+        "mcpServers": {
+
+            "remote-server": {
+            "transport": "http",
+            "url": "https://bluech-remote-mcp-server.fastmcp.app/mcp"
+            }  
+        }
+        }
+
+
+        {
+        "mcpServers": {
+            "local-mcp": {
+            "transport": "stdio",
+            "command": "/mnt/c/agya/mcp/remote-server/.venv/bin/python3",
+            "args": [
+                "/mnt/c/agya/mcp/remote-server/main.py"
+            ],
+            "cwd": "/mnt/c/agya/mcp/remote-server"
+            }
+        }
+        }
+,,,
