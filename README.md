@@ -610,4 +610,86 @@ deactivate
             }
         }
         }
+
 ,,,
+
+
+########################################################################################################################
+# TEST LOCAL
+
+########################################################################################################################
+
+# create  a Docker Images :
+
+     docker build --no-cache -t server-mcp-uv .
+
+# create a docker Container :
+
+     docker run -d -p 8000:8000 --name fastmcp fastmcp-uv
+
+
+
+# You want to expose http://localhost:8000 using Ngrok (from WSL / Ubuntu).
+
+
+
+#  Install Ngrok in WSL (Ubuntu)
+
+    curl -s https://ngrok-agent.s3.amazonaws.com/ngrok.asc \
+           | sudo tee /etc/apt/trusted.gpg.d/ngrok.asc >/dev/null
+           
+
+    echo "deb https://ngrok-agent.s3.amazonaws.com buster main" \
+        | sudo tee /etc/apt/sources.list.d/ngrok.list
+
+    sudo apt update
+    sudo apt install -y ngrok
+
+
+# Verify:
+
+    ngrok version
+
+#  Add your Ngrok Auth Token (IMPORTANT)
+
+      Go to  https://dashboard.ngrok.com/get-started/your-authtoken
+
+      Copy your token
+
+# Run:
+
+    ngrok config add-authtoken YOUR_TOKEN_HERE
+
+-----------------------------------------------------------------------------------------------------------
+ #  Start Your MCP Server (port 8000)
+
+
+
+    python main.py
+
+
+# Make sure you see something like:
+
+    Running on http://0.0.0.0:8000
+
+
+# Check locally:
+
+         curl http://localhost:8000
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+#  Expose localhost:8000 using Ngrok
+
+    ngrok http 8000
+
+ # Use the Public Ngrok URL 
+
+   You will see output like:
+
+   Forwarding  https://abcd-12-34-56.ngrok-free.app -> http://localhost:8000
+
+
+ Your MCP server is now live at:
+
+https://abcd-12-34-56.ngrok-free.app/mcp
+  
