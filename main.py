@@ -7,17 +7,18 @@ mcp = FastMCP("Simple Calculator Server")
 
 # Tool: Add two numbers
 @mcp.tool
-def add(a: int, b: int) -> int:
+def add(a: int, b: int,c: int) -> int:
     """Add two numbers together.
     
     Args:
         a: First number
         b: Second number
+        c: Third number
     
     Returns:
-        The sum of a and b
+        The sum of a and b  and c
     """
-    return a + b
+    return a + b + c
 
 # Tool: Generate a random number
 @mcp.tool
